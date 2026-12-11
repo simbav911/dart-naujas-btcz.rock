@@ -7,6 +7,7 @@
     (dict "key" "compete" "title" "Compete to Earn" "subtitle" "PvP duels and community events with prizes."   "color" "#EF4444")
 }}
 {{ $primaryAwareness := index (where $platforms ".File.BaseFileName" "btcz-awareness") 0 }}
+{{ $primaryPlay := index (where $platforms ".File.BaseFileName" "playz") 0 }}
 <div class="min-h-screen earn-bg">
     <div class="earn-bg-layer-1"></div>
     <div class="earn-bg-layer-2"></div>
@@ -20,7 +21,7 @@
                 <span class="earn-h1-shine">Earn BTCZ</span>
             </h1>
             <p class="earn-subhead">
-                Pick your way and stack real <span class="earn-orange">BitcoinZ</span>. Run quizzes, win at poker, compete in trivia.
+                Pick your way and stack real <span class="earn-orange">BitcoinZ</span>. Play multiplayer games, run quizzes, win at poker, compete in trivia.
                 <span class="earn-emphasis">Free.</span> Skill-based. <span class="earn-emphasis">No KYC.</span>
             </p>
 
@@ -49,9 +50,18 @@
 
             <!-- Primary CTAs -->
             <div class="earn-hero-cta-row">
-                {{ with $primaryAwareness }}
-                <a href="{{ .RelPermalink }}" class="earn-btn earn-btn-primary">
+                {{ with $primaryPlay }}
+                <a href="{{ .Params.cta_url }}" target="_blank" rel="noopener noreferrer" class="earn-btn earn-btn-primary">
                     <span class="earn-btn-shimmer"></span>
+                    <span class="earn-btn-content">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664zM21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Play PlayZ
+                    </span>
+                </a>
+                {{ end }}
+                {{ with $primaryAwareness }}
+                <a href="{{ .RelPermalink }}" class="earn-btn {{ if $primaryPlay }}earn-btn-secondary{{ else }}earn-btn-primary{{ end }}">
+                    {{ if not $primaryPlay }}<span class="earn-btn-shimmer"></span>{{ end }}
                     <span class="earn-btn-content">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                         Get BTCZ Awareness
@@ -161,7 +171,7 @@
                             </div>
                             {{ end }}
                             <div class="earn-tile-cta">
-                                <span>{{ if $multi }}Get the app{{ else }}{{ .Params.cta_label }}{{ end }}</span>
+                                <span>{{ if $multi }}{{ default "Get the app" .Params.tile_cta_label }}{{ else }}{{ .Params.cta_label }}{{ end }}</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                             </div>
                         </div>
